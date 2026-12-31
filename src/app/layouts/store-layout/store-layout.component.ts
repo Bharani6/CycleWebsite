@@ -8,6 +8,7 @@ import { environment } from '../../../environments/environment';
 import { STORE_INFO } from '../../core/config/store-info.config';
 import { ThemeService } from '../../core/services/theme.service';
 import { CartService } from '../../features/storefront/services/cart.service';
+import { ReviewsMarqueeComponent } from '../../shared/components/reviews-marquee/reviews-marquee.component';
 
 @Component({
   selector: 'app-store-layout',
@@ -19,6 +20,7 @@ import { CartService } from '../../features/storefront/services/cart.service';
     MatIconModule,
     MatBadgeModule,
     MatTooltipModule,
+    ReviewsMarqueeComponent,
   ],
   templateUrl: './store-layout.component.html',
   styleUrl: './store-layout.component.scss',

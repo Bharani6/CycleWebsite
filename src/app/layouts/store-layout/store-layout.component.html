@@ -3,9 +3,7 @@
 <header class="store-header">
   <div class="store-container store-header__inner">
     <a class="brand" routerLink="/" (click)="closeMobileNav()">
-      <span class="brand__mark" aria-hidden="true">
-        <mat-icon>pedal_bike</mat-icon>
-      </span>
+      <img class="brand__logo" src="/images/logo.jpg" alt="Sathya Cycle Mart logo" />
       <span class="brand__text">
         <span class="brand__name">{{ appName }}</span>
         <span class="brand__sub">Dharmapuri</span>
@@ -111,6 +109,8 @@
 <main id="store-main" class="store-main" tabindex="-1">
   <router-outlet />
 </main>
+
+<app-reviews-marquee />
 
 <footer class="store-footer">
   <div class="store-container footer-bottom">

@@ -1,0 +1,64 @@
+<section class="reviews-section" aria-label="Customer feedback">
+  <div class="store-container reviews-header">
+    <div class="reviews-header__left">
+      <div class="rating-pill" [attr.aria-label]="'Rated ' + summary.averageRating + ' out of 5'">
+        <mat-icon aria-hidden="true">star</mat-icon>
+        <strong>{{ summary.averageRating }}</strong>
+        <span>/ {{ summary.maxRating }}</span>
+      </div>
+      <div>
+        <h2>Customer Feedback</h2>
+        <p>{{ summary.sourceLabel }}</p>
+      </div>
+    </div>
+
+    <a
+      mat-stroked-button
+      [href]="summary.googleMapsUrl"
+      target="_blank"
+      rel="noopener"
+      class="reviews-header__link"
+    >
+      <mat-icon>reviews</mat-icon>
+      <span>See Google Reviews</span>
+    </a>
+  </div>
+
+  <div class="marquee" role="region" aria-label="Scrolling customer feedback">
+    <div class="marquee__track">
+      <div class="marquee__group">
+        @for (review of reviews; track review.id) {
+          <article class="review-card">
+            <div class="review-card__top">
+              <div class="review-card__stars" [attr.aria-label]="review.rating + ' out of 5 stars'">
+                @for (star of stars; track star) {
+                  <mat-icon aria-hidden="true">{{ star <= review.rating ? 'star' : 'star_border' }}</mat-icon>
+                }
+              </div>
+              <span class="review-card__tag">{{ review.tag }}</span>
+            </div>
+            <p class="review-card__comment">{{ review.comment }}</p>
+            <strong class="review-card__author">{{ review.label }}</strong>
+          </article>
+        }
+      </div>
+
+      <div class="marquee__group" aria-hidden="true">
+        @for (review of reviews; track review.id + '-dup') {
+          <article class="review-card">
+            <div class="review-card__top">
+              <div class="review-card__stars">
+                @for (star of stars; track star) {
+                  <mat-icon>{{ star <= review.rating ? 'star' : 'star_border' }}</mat-icon>
+                }
+              </div>
+              <span class="review-card__tag">{{ review.tag }}</span>
+            </div>
+            <p class="review-card__comment">{{ review.comment }}</p>
+            <strong class="review-card__author">{{ review.label }}</strong>
+          </article>
+        }
+      </div>
+    </div>
+  </div>
+</section>

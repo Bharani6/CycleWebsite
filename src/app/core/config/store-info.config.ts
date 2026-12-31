@@ -43,8 +43,7 @@ export const STORE_INFO: StoreInfo = {
   hours: 'Mon – Sun: 9:30 AM – 8:30 PM',
   mapEmbedUrl:
     'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3900.6510715772183!2d78.16049627506246!3d12.136009688107748!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3bac1794a30dc281%3A0xc6fd48a9b3604399!2sSATHYA%20CYCLE%20MART!5e0!3m2!1sen!2sin!4v1798693085402!5m2!1sen!2sin',
-  mapDirectionsUrl:
-    'https://www.google.com/maps/search/?api=1&query=12.136009688107748,78.16049627506246',
+  mapDirectionsUrl: 'https://maps.app.goo.gl/z9db78yjVC5ddQkV8',
   brands: [
     'Hercules',
     'Hero Cycles',
