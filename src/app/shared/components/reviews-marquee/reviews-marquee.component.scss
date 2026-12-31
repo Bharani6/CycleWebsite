@@ -3,17 +3,37 @@
 .reviews-section {
   background-color: var(--color-surface-muted);
   border-top: 1px solid var(--color-border);
-  padding-block: tokens.$space-10;
+  padding-block: tokens.$space-8;
   overflow: hidden;
+
+  @media (min-width: tokens.$breakpoint-md) {
+    padding-block: tokens.$space-10;
+  }
 }
 
 .reviews-header {
   display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: tokens.$space-4;
-  margin-bottom: tokens.$space-6;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: tokens.$space-3;
+  margin-bottom: tokens.$space-5;
+
+  @media (min-width: tokens.$breakpoint-sm) {
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: tokens.$space-4;
+    margin-bottom: tokens.$space-6;
+  }
+
+  &__link {
+    width: 100%;
+
+    @media (min-width: tokens.$breakpoint-sm) {
+      width: auto;
+    }
+  }
 
   &__left {
     display: flex;
@@ -107,15 +127,20 @@
 }
 
 .review-card {
-  width: clamp(270px, 28vw, 330px);
+  width: min(82vw, 310px);
   flex-shrink: 0;
-  padding: tokens.$space-5;
+  padding: tokens.$space-4;
   border-radius: tokens.$radius-lg;
   background-color: var(--color-surface);
   border: 1px solid var(--color-border);
   display: flex;
   flex-direction: column;
   gap: tokens.$space-3;
+
+  @media (min-width: tokens.$breakpoint-sm) {
+    width: clamp(270px, 28vw, 330px);
+    padding: tokens.$space-5;
+  }
 
   &__top {
     display: flex;

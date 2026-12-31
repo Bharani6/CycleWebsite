@@ -1,9 +1,13 @@
 @use '../../../../../styles/tokens' as tokens;
 
 .catalog-hero {
-  background: linear-gradient(115deg, #111318 0%, #241610 70%, #431407 100%);
+  background: linear-gradient(115deg, #0e1015 0%, #241610 70%, #7c2d12 100%);
   color: #fff;
-  padding-block: tokens.$space-10;
+  padding-block: tokens.$space-6;
+
+  @media (min-width: tokens.$breakpoint-md) {
+    padding-block: tokens.$space-8;
+  }
 
   &__kicker {
     font-size: 0.78rem;
@@ -35,11 +39,26 @@
 
 .category-chips {
   display: flex;
-  flex-wrap: wrap;
+  flex-wrap: nowrap;
   gap: tokens.$space-2;
+  overflow-x: auto;
+  padding-bottom: 4px;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+
+  &::-webkit-scrollbar {
+    display: none;
+  }
+
+  @media (min-width: tokens.$breakpoint-md) {
+    flex-wrap: wrap;
+    overflow-x: visible;
+    padding-bottom: 0;
+  }
 }
 
 .chip-btn {
+  flex-shrink: 0;
   border: 1px solid var(--color-border-strong);
   background-color: var(--color-surface);
   color: var(--color-text-secondary);
@@ -84,20 +103,34 @@
   &__bottom {
     grid-column: 1 / -1;
     display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: space-between;
-    gap: tokens.$space-3;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: tokens.$space-2;
     padding-top: tokens.$space-2;
     border-top: 1px solid var(--color-border);
+
+    @media (min-width: tokens.$breakpoint-sm) {
+      flex-direction: row;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: tokens.$space-3;
+    }
   }
 
   &__summary {
+    width: 100%;
     display: flex;
     align-items: center;
+    justify-content: space-between;
     gap: tokens.$space-3;
     font-size: 0.88rem;
     color: var(--color-text-secondary);
+
+    @media (min-width: tokens.$breakpoint-sm) {
+      width: auto;
+      justify-content: flex-start;
+    }
   }
 }
 

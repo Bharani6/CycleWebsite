@@ -17,6 +17,7 @@ html,
 body {
   height: 100%;
   margin: 0;
+  overflow-x: clip;
 }
 
 body {
@@ -217,4 +218,21 @@ img {
   clip: rect(0, 0, 0, 0);
   white-space: nowrap;
   border: 0;
+}
+
+// High-contrast button overrides for dark hero / showroom surfaces (Material 3)
+.btn-orange {
+  --mat-button-filled-container-color: #ea580c;
+  --mat-button-filled-label-text-color: #fff;
+  --mat-button-filled-state-layer-color: #fff;
+  background: #ea580c;
+  color: #fff;
+}
+
+.btn-ghost {
+  --mat-button-outlined-label-text-color: #fff;
+  --mat-button-outlined-outline-color: rgba(255, 255, 255, 0.42);
+  --mat-button-outlined-state-layer-color: #fff;
+  color: #fff;
+  border-color: rgba(255, 255, 255, 0.42);
 }
