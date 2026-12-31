@@ -1,0 +1,80 @@
+@use '../../../../../styles/tokens' as tokens;
+
+.inventory-card {
+  background-color: var(--color-surface);
+  border-color: var(--color-border);
+  overflow: hidden;
+}
+
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: tokens.$space-3;
+  padding: tokens.$space-4;
+  border-bottom: 1px solid var(--color-border);
+
+  &__search {
+    flex: 1 1 260px;
+  }
+
+  &__select {
+    flex: 0 1 200px;
+  }
+}
+
+.table-wrap {
+  overflow-x: auto;
+}
+
+.inv-table {
+  width: 100%;
+  min-width: 720px;
+}
+
+.cycle-cell {
+  display: flex;
+  align-items: center;
+  gap: tokens.$space-3;
+  padding-block: tokens.$space-2;
+
+  img {
+    width: 60px;
+    height: 44px;
+    border-radius: tokens.$radius-sm;
+    object-fit: cover;
+    background-color: #f4f5f7;
+    flex-shrink: 0;
+  }
+
+  &__name {
+    display: block;
+    font-weight: 600;
+    color: var(--color-text);
+    text-decoration: none;
+
+    &:hover {
+      color: var(--color-primary);
+    }
+  }
+
+  &__brand {
+    font-size: 0.78rem;
+    color: var(--color-text-muted);
+  }
+}
+
+.price-cell {
+  font-family: tokens.$font-family-display;
+  font-weight: 700;
+}
+
+.actions-head,
+.actions-cell {
+  text-align: right;
+  white-space: nowrap;
+}
+
+.del-btn {
+  color: var(--color-danger);
+}

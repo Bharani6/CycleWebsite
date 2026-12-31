@@ -1,0 +1,179 @@
+<div class="store-container detail-page">
+  <nav class="breadcrumb" aria-label="Breadcrumb">
+    <a routerLink="/">Home</a>
+    <mat-icon aria-hidden="true">chevron_right</mat-icon>
+    <a routerLink="/cycles">Cycles</a>
+    @if (cycle(); as c) {
+      <mat-icon aria-hidden="true">chevron_right</mat-icon>
+      <a routerLink="/cycles" [queryParams]="{ category: c.category }">{{ c.category }}</a>
+      <mat-icon aria-hidden="true">chevron_right</mat-icon>
+      <span aria-current="page">{{ c.name }}</span>
+    }
+  </nav>
+
+  @if (isLoading()) {
+    <section class="portal-card">
+      <app-state-view mode="loading" message="Loading cycle specifications..." />
+    </section>
+  } @else if (errorMessage(); as err) {
+    <section class="portal-card">
+      <app-state-view
+        mode="error"
+        title="Cycle not found"
+        [message]="err"
+        actionLabel="Browse all cycles"
+        (actionClicked)="goToCatalog()"
+      />
+    </section>
+  } @else if (cycle(); as c) {
+    <section class="detail-grid">
+      <div class="gallery-card">
+        <img [src]="c.imageUrl" [alt]="c.brand + ' ' + c.name" />
+        @if (c.badge) {
+          <span class="gallery-card__badge cycle-badge cycle-badge--bestseller">{{ c.badge }}</span>
+        }
+      </div>
+
+      <div class="info-col">
+        <div class="info-col__top">
+          <span class="info-col__brand">{{ c.brand }} &middot; {{ c.category }}</span>
+          <span class="info-col__rating">
+            <mat-icon aria-hidden="true">star</mat-icon>
+            {{ c.rating }} ({{ c.reviewCount }} reviews)
+          </span>
+        </div>
+
+        <h1 class="info-col__title">{{ c.name }}</h1>
+        <p class="info-col__summary">{{ c.description }}</p>
+
+        <div class="price-box">
+          <div class="price-box__row">
+            <span class="price-box__current">{{ c.priceInr | currency: 'INR' : 'symbol' : '1.0-0' }}</span>
+            @if (c.mrpInr > c.priceInr) {
+              <span class="price-box__mrp">{{ c.mrpInr | currency: 'INR' : 'symbol' : '1.0-0' }}</span>
+              <span class="price-box__save">Save {{ discountPercent() }}%</span>
+            }
+          </div>
+          <p class="price-box__emi">
+            EMI starting at <strong>{{ monthlyEmi() | currency: 'INR' : 'symbol' : '1.0-0' }}/mo</strong> &middot;
+            Inclusive of free showroom assembly
+          </p>
+        </div>
+
+        <div class="option-block">
+          <span class="option-block__label">
+            Frame Size: <strong>{{ selectedFrameSize() }}</strong>
+          </span>
+          <div class="size-grid">
+            @for (size of c.frameSizes; track size) {
+              <button
+                type="button"
+                class="size-btn"
+                [class.size-btn--active]="selectedFrameSize() === size"
+                (click)="selectedFrameSize.set(size)"
+              >
+                {{ size }}
+              </button>
+            }
+          </div>
+        </div>
+
+        <div class="option-block">
+          <span class="option-block__label">
+            Finish: <strong>{{ selectedColor()?.name }}</strong>
+          </span>
+          <div class="swatch-row">
+            @for (color of c.colors; track color.name) {
+              <button
+                type="button"
+                class="swatch"
+                [class.swatch--active]="selectedColor()?.name === color.name"
+                [attr.aria-label]="'Select color ' + color.name"
+                (click)="selectedColor.set(color)"
+              >
+                <span class="swatch__dot" [style.backgroundColor]="color.hex"></span>
+                <span>{{ color.name }}</span>
+              </button>
+            }
+          </div>
+        </div>
+
+        <div class="stock-line" [class.stock-line--out]="c.stock === 0">
+          <mat-icon aria-hidden="true">{{ c.stock > 0 ? 'check_circle' : 'schedule' }}</mat-icon>
+          @if (c.stock > 0) {
+            <span>{{ c.stock }} unit{{ c.stock === 1 ? '' : 's' }} ready at Sathya Cycle Mart showroom</span>
+          } @else {
+            <span>Currently out of stock — check back soon or contact our showroom</span>
+          }
+        </div>
+
+        <div class="action-row">
+          <div class="qty-stepper" aria-label="Quantity selector">
+            <button mat-icon-button type="button" (click)="decrementQty()" [disabled]="quantity() <= 1 || c.stock === 0" aria-label="Decrease quantity">
+              <mat-icon>remove</mat-icon>
+            </button>
+            <span>{{ quantity() }}</span>
+            <button mat-icon-button type="button" (click)="incrementQty()" [disabled]="quantity() >= c.stock || c.stock === 0" aria-label="Increase quantity">
+              <mat-icon>add</mat-icon>
+            </button>
+          </div>
+
+          <button
+            mat-flat-button
+            color="primary"
+            type="button"
+            class="action-row__primary"
+            [disabled]="c.stock === 0"
+            (click)="addToCart(false)"
+          >
+            <mat-icon>add_shopping_cart</mat-icon>
+            <span>Add to Cart</span>
+          </button>
+
+          <button
+            mat-stroked-button
+            type="button"
+            [disabled]="c.stock === 0"
+            (click)="addToCart(true)"
+          >
+            <span>Reserve &amp; Checkout</span>
+          </button>
+        </div>
+
+        <div class="perks">
+          <span><mat-icon>build</mat-icon> Free Assembly</span>
+          <span><mat-icon>verified</mat-icon> {{ c.specs.warranty }}</span>
+          <span><mat-icon>storefront</mat-icon> Same-Day Pickup</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="portal-card specs-card" aria-labelledby="specs-heading">
+      <h2 id="specs-heading">Technical Specifications</h2>
+      <dl class="specs-grid">
+        <div><dt>Frame Material</dt><dd>{{ c.specs.frameMaterial }}</dd></div>
+        <div><dt>Drivetrain / Gears</dt><dd>{{ c.specs.gears }}</dd></div>
+        <div><dt>Brakes</dt><dd>{{ c.specs.brakes }}</dd></div>
+        <div><dt>Suspension / Fork</dt><dd>{{ c.specs.suspension }}</dd></div>
+        <div><dt>Wheel Size</dt><dd>{{ c.specs.wheelSize }}</dd></div>
+        <div><dt>Approximate Weight</dt><dd>{{ c.specs.weightKg }} kg</dd></div>
+        <div><dt>Warranty</dt><dd>{{ c.specs.warranty }}</dd></div>
+        <div><dt>Brand</dt><dd>{{ c.brand }}</dd></div>
+      </dl>
+    </section>
+
+    @if (relatedCycles().length > 0) {
+      <section class="related-section" aria-labelledby="related-heading">
+        <div class="related-section__head">
+          <h2 id="related-heading">More {{ c.category }} Cycles</h2>
+          <a mat-button routerLink="/cycles" [queryParams]="{ category: c.category }">View all</a>
+        </div>
+        <div class="related-grid">
+          @for (item of relatedCycles(); track item.id) {
+            <app-cycle-card [cycle]="item" (quickAdd)="onRelatedQuickAdd($event)" />
+          }
+        </div>
+      </section>
+    }
+  }
+</div>

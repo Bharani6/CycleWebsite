@@ -1,0 +1,40 @@
+@use '@angular/material' as mat;
+
+html {
+  @include mat.theme((
+    color: (
+      theme-type: light,
+      primary: mat.$orange-palette,
+      tertiary: mat.$red-palette,
+    ),
+    typography: (
+      plain-family: ('Inter', 'Roboto', sans-serif),
+      brand-family: ('Space Grotesk', 'Inter', sans-serif),
+    ),
+    density: 0,
+  ));
+}
+
+html.dark-theme {
+  @include mat.theme((
+    color: (
+      theme-type: dark,
+      primary: mat.$orange-palette,
+      tertiary: mat.$red-palette,
+    ),
+    typography: (
+      plain-family: ('Inter', 'Roboto', sans-serif),
+      brand-family: ('Space Grotesk', 'Inter', sans-serif),
+    ),
+    density: 0,
+  ));
+
+  --mat-sys-background: #000000;
+  --mat-sys-surface: #000000;
+  --mat-sys-surface-dim: #000000;
+  --mat-sys-surface-container-lowest: #000000;
+  --mat-sys-surface-container-low: #0a0a0a;
+  --mat-sys-surface-container: #0f0f0f;
+  --mat-sys-surface-container-high: #141414;
+  --mat-sys-surface-container-highest: #1c1c1c;
+}

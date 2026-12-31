@@ -1,0 +1,107 @@
+@use '../../../../../styles/tokens' as tokens;
+
+.users-card {
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: tokens.$radius-lg;
+  box-shadow: var(--shadow-sm);
+  overflow: hidden;
+}
+
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: tokens.$space-3;
+  padding: tokens.$space-5 tokens.$space-5 tokens.$space-2;
+}
+
+.filters__search {
+  flex: 1 1 260px;
+}
+
+.filters__select {
+  flex: 0 1 170px;
+
+  @media (max-width: 639.98px) {
+    flex: 1 1 140px;
+  }
+}
+
+.filters__clear {
+  margin-bottom: tokens.$space-5;
+}
+
+.table-wrap {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.users-table {
+  width: 100%;
+  min-width: 720px;
+}
+
+.member-cell {
+  display: flex;
+  align-items: center;
+  gap: tokens.$space-3;
+  padding: tokens.$space-2 0;
+}
+
+.member-cell__avatar {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background-color: var(--color-primary-soft);
+  color: var(--color-primary);
+  font-size: 0.75rem;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+.member-cell__info {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.member-cell__name {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--color-text);
+}
+
+.member-cell__email {
+  font-size: 0.75rem;
+  color: var(--color-text-muted);
+}
+
+.role-badge {
+  display: inline-block;
+  padding: 0.2rem 0.6rem;
+  border-radius: tokens.$radius-sm;
+  background-color: var(--color-surface-muted);
+  border: 1px solid var(--color-border);
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--color-text-secondary);
+}
+
+.date-cell {
+  font-size: 0.8125rem;
+  color: var(--color-text-secondary);
+  white-space: nowrap;
+}
+
+.actions-header,
+.actions-cell {
+  text-align: right;
+  white-space: nowrap;
+}
+
+.delete-btn:hover {
+  color: var(--color-danger);
+}

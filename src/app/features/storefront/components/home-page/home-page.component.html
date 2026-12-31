@@ -1,0 +1,226 @@
+<section class="hero" aria-label="Sathya Cycle Mart hero">
+  <img
+    class="hero__bg"
+    src="/images/hero-cycle.jpg"
+    alt="Matte black and orange performance bicycle at sunrise"
+  />
+  <div class="hero__scrim" aria-hidden="true"></div>
+
+  <div class="store-container hero__content">
+    <span class="hero__eyebrow">Authorized Showroom &middot; Dharmapuri</span>
+    <h1 class="hero__title">It’s Time<br />To <span class="hero__accent">Ride.</span></h1>
+    <p class="hero__copy">
+      Performance mountain, road, gravel, electric, and kids cycles — professionally
+      assembled and fitted for every rider.
+    </p>
+    <div class="hero__actions">
+      <a mat-flat-button routerLink="/cycles" class="btn-orange hero__btn">
+        <span>Explore Cycles</span>
+        <mat-icon iconPositionEnd>arrow_forward</mat-icon>
+      </a>
+      <a mat-stroked-button routerLink="/" fragment="location" class="btn-ghost hero__btn">
+        <mat-icon>location_on</mat-icon>
+        <span>Find Showroom</span>
+      </a>
+    </div>
+
+    <div class="hero__metrics" aria-label="Highlights">
+      <div><strong>7</strong><span>Top Brands</span></div>
+      <div><strong>9+</strong><span>Ride Types</span></div>
+      <div><strong>90 Days</strong><span>Free Tune-Up</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="brands-strip" aria-label="Brands available">
+  <div class="store-container brands-strip__inner">
+    <span class="brands-strip__label">Stocked Brands</span>
+    <div class="brands-strip__list">
+      @for (brand of brandChips; track brand.label) {
+        <a
+          class="brand-wordmark"
+          routerLink="/cycles"
+          [queryParams]="{ brand: brand.query }"
+        >
+          {{ brand.label }}
+        </a>
+      }
+    </div>
+  </div>
+</section>
+
+<section class="section" aria-labelledby="categories-heading">
+  <div class="store-container">
+    <div class="section-head">
+      <div>
+        <span class="section-head__kicker">Ride Your Way</span>
+        <h2 id="categories-heading">Shop by Category</h2>
+      </div>
+      <a mat-button routerLink="/cycles">
+        <span>Full catalog</span>
+        <mat-icon iconPositionEnd>chevron_right</mat-icon>
+      </a>
+    </div>
+
+    <div class="card-grid-3">
+      @for (tile of categories; track tile.category) {
+        <a
+          class="cat-card"
+          [routerLink]="['/cycles']"
+          [queryParams]="{ category: tile.category }"
+        >
+          <img [src]="tile.imageUrl" [alt]="tile.category + ' cycles'" loading="lazy" />
+          <div class="cat-card__overlay">
+            <h3>{{ tile.category }}</h3>
+            <span>{{ tile.tagline }}</span>
+          </div>
+          <span class="cat-card__arrow" aria-hidden="true">
+            <mat-icon>arrow_outward</mat-icon>
+          </span>
+        </a>
+      }
+
+      <a class="cat-card cat-card--more" routerLink="/cycles">
+        <span class="cat-card__tag">Also In-Store</span>
+        <div class="cat-card__more-body">
+          <h3>Beyond Bicycles</h3>
+          <p>Walkers, Tri-Cycles, Lady Birds, Battery Cars, Scooters, Gear Fat Bikes &amp; Spare Parts.</p>
+        </div>
+        <span class="cat-card__cta">
+          Browse Everything
+          <mat-icon aria-hidden="true">arrow_forward</mat-icon>
+        </span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<section class="section section--muted" aria-labelledby="featured-heading">
+  <div class="store-container">
+    <div class="section-head">
+      <div>
+        <span class="section-head__kicker">Handpicked Models</span>
+        <h2 id="featured-heading">Featured Bestsellers</h2>
+      </div>
+      <a mat-stroked-button routerLink="/cycles">
+        <span>Compare All</span>
+      </a>
+    </div>
+
+    @if (isLoading()) {
+    <app-state-view mode="loading" message="Loading featured cycles..." />
+    } @else if (errorMessage(); as err) {
+    <app-state-view mode="error" title="Unable to load cycles" [message]="err" actionLabel="Retry"
+      (actionClicked)="loadFeatured()" />
+    } @else {
+      <div class="card-grid-3">
+        @for (cycle of featuredCycles(); track cycle.id) {
+          <app-cycle-card [cycle]="cycle" (quickAdd)="onQuickAdd($event)" />
+        }
+
+        <a class="spotlight-card" routerLink="/cycles">
+          <span class="spotlight-card__icon" aria-hidden="true">
+            <mat-icon>pedal_bike</mat-icon>
+          </span>
+          <h3>View All Models</h3>
+          <p>Filter our full lineup by budget, wheel size, frame fit, and brand.</p>
+          <span class="spotlight-card__cta">
+            Open Catalog
+            <mat-icon aria-hidden="true">arrow_forward</mat-icon>
+          </span>
+        </a>
+      </div>
+    }
+  </div>
+</section>
+
+<section class="service-band" aria-label="Showroom services">
+  <div class="store-container service-grid">
+    @for (item of trustItems; track item.title) {
+      <div class="service-item">
+        <span class="service-item__icon" aria-hidden="true">
+          <mat-icon>{{ item.icon }}</mat-icon>
+        </span>
+        <div>
+          <h3>{{ item.title }}</h3>
+          <p>{{ item.copy }}</p>
+        </div>
+      </div>
+    }
+  </div>
+</section>
+
+<section id="location" class="section" aria-labelledby="location-heading">
+  <div class="store-container">
+    <div class="showroom-card">
+      <div class="showroom-panel">
+        <span class="showroom-panel__kicker">Visit Our Showroom</span>
+        <h2 id="location-heading">{{ storeInfo.name }}</h2>
+        <p class="showroom-panel__address">
+          {{ storeInfo.addressLine1 }},<br />
+          {{ storeInfo.addressLine2 }}.
+        </p>
+
+        <dl class="showroom-meta">
+          <div>
+            <dt>Hours</dt>
+            <dd>{{ storeInfo.hours }}</dd>
+          </div>
+          <div>
+            <dt>Proprietors</dt>
+            <dd>{{ storeInfo.proprietors.join(' & ') }}</dd>
+          </div>
+          <div>
+            <dt>Phone</dt>
+            <dd><a [href]="storeInfo.phoneHref">{{ storeInfo.phoneDisplay }}</a></dd>
+          </div>
+          <div>
+            <dt>WhatsApp</dt>
+            <dd>
+              <a [href]="storeInfo.whatsappHref" target="_blank" rel="noopener">
+                {{ storeInfo.whatsappDisplay }}
+              </a>
+            </dd>
+          </div>
+        </dl>
+
+        <div class="showroom-panel__actions">
+          <a mat-flat-button class="btn-orange" [href]="storeInfo.phoneHref">
+            <mat-icon>call</mat-icon>
+            <span>Call Now</span>
+          </a>
+          <a
+            mat-stroked-button
+            class="btn-ghost"
+            [href]="storeInfo.whatsappHref"
+            target="_blank"
+            rel="noopener"
+          >
+            <mat-icon>chat</mat-icon>
+            <span>WhatsApp</span>
+          </a>
+          <a
+            mat-stroked-button
+            class="btn-ghost"
+            [href]="storeInfo.mapDirectionsUrl"
+            target="_blank"
+            rel="noopener"
+          >
+            <mat-icon>directions</mat-icon>
+            <span>Directions</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="showroom-map">
+        <iframe
+          [src]="mapEmbedUrl"
+          title="Sathya Cycle Mart Dharmapuri map"
+          allowfullscreen
+          loading="lazy"
+          referrerpolicy="strict-origin-when-cross-origin"
+        ></iframe>
+      </div>
+    </div>
+  </div>
+</section>

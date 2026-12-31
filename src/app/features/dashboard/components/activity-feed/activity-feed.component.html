@@ -1,0 +1,38 @@
+<mat-card class="feed-card" appearance="outlined">
+  <mat-card-header class="feed-card__header">
+    <mat-card-title class="feed-card__title">Recent Activity</mat-card-title>
+    <mat-card-subtitle class="feed-card__subtitle">
+      Latest workspace updates and access changes
+    </mat-card-subtitle>
+  </mat-card-header>
+
+  <mat-card-content class="feed-card__content">
+    @if (items().length === 0) {
+      <p class="feed-empty">No recent activity recorded.</p>
+    } @else {
+      <ul class="feed-list" aria-label="Recent activity list">
+        @for (item of items(); track item.id) {
+          <li class="feed-item">
+            <span
+              class="feed-item__avatar"
+              [class]="'feed-item__avatar feed-item__avatar--' + item.tone"
+              aria-hidden="true"
+            >
+              {{ item.actor | initials }}
+            </span>
+            <div class="feed-item__body">
+              <p class="feed-item__text">
+                <strong>{{ item.actor }}</strong> {{ item.action }}
+              </p>
+              <div class="feed-item__meta">
+                <span class="feed-item__category">{{ item.category }}</span>
+                <span aria-hidden="true">·</span>
+                <time>{{ item.timestamp }}</time>
+              </div>
+            </div>
+          </li>
+        }
+      </ul>
+    }
+  </mat-card-content>
+</mat-card>

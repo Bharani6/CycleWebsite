@@ -1,0 +1,120 @@
+<a class="skip-link" href="#store-main">Skip to main content</a>
+
+<header class="store-header">
+  <div class="store-container store-header__inner">
+    <a class="brand" routerLink="/" (click)="closeMobileNav()">
+      <span class="brand__mark" aria-hidden="true">
+        <mat-icon>pedal_bike</mat-icon>
+      </span>
+      <span class="brand__text">
+        <span class="brand__name">{{ appName }}</span>
+        <span class="brand__sub">Dharmapuri</span>
+      </span>
+    </a>
+
+    <nav class="nav-links" aria-label="Storefront navigation">
+      <a
+        routerLink="/"
+        routerLinkActive="nav-links__item--active"
+        [routerLinkActiveOptions]="{ exact: true }"
+        class="nav-links__item"
+      >
+        Home
+      </a>
+      <a
+        routerLink="/cycles"
+        routerLinkActive="nav-links__item--active"
+        [routerLinkActiveOptions]="{ exact: true }"
+        class="nav-links__item"
+      >
+        Catalog
+      </a>
+      <a routerLink="/cycles" [queryParams]="{ category: 'Mountain' }" class="nav-links__item">
+        Mountain
+      </a>
+      <a routerLink="/cycles" [queryParams]="{ category: 'Road' }" class="nav-links__item">
+        Road
+      </a>
+      <a routerLink="/cycles" [queryParams]="{ category: 'Electric' }" class="nav-links__item">
+        E-Bikes
+      </a>
+      <a routerLink="/" fragment="location" class="nav-links__item">
+        Showroom
+      </a>
+    </nav>
+
+    <div class="header-actions">
+      <a
+        mat-icon-button
+        class="call-btn"
+        [href]="storeInfo.phoneHref"
+        aria-label="Call showroom"
+        [matTooltip]="'Call ' + storeInfo.phoneDisplay"
+      >
+        <mat-icon>call</mat-icon>
+      </a>
+
+      <button
+        mat-icon-button
+        type="button"
+        (click)="toggleTheme()"
+        [attr.aria-label]="themeLabel()"
+        [matTooltip]="themeLabel()"
+      >
+        <mat-icon>{{ isDark() ? 'light_mode' : 'dark_mode' }}</mat-icon>
+      </button>
+
+      <a
+        mat-icon-button
+        routerLink="/cart"
+        aria-label="Shopping cart"
+        matTooltip="View Cart"
+      >
+        <mat-icon
+          [matBadge]="cartCount() > 0 ? cartCount() : null"
+          matBadgeColor="warn"
+          matBadgeSize="small"
+          aria-hidden="false"
+        >
+          shopping_bag
+        </mat-icon>
+      </a>
+
+      <button
+        mat-icon-button
+        type="button"
+        class="menu-toggle"
+        (click)="toggleMobileNav()"
+        [attr.aria-expanded]="mobileNavOpen()"
+        aria-label="Toggle mobile menu"
+      >
+        <mat-icon>{{ mobileNavOpen() ? 'close' : 'menu' }}</mat-icon>
+      </button>
+    </div>
+  </div>
+
+  @if (mobileNavOpen()) {
+    <nav class="mobile-nav" aria-label="Mobile storefront navigation">
+      <div class="store-container mobile-nav__list">
+        <a routerLink="/" (click)="closeMobileNav()">Home</a>
+        <a routerLink="/cycles" (click)="closeMobileNav()">Catalog</a>
+        <a routerLink="/cycles" [queryParams]="{ category: 'Mountain' }" (click)="closeMobileNav()">Mountain</a>
+        <a routerLink="/cycles" [queryParams]="{ category: 'Road' }" (click)="closeMobileNav()">Road</a>
+        <a routerLink="/cycles" [queryParams]="{ category: 'Electric' }" (click)="closeMobileNav()">E-Bikes</a>
+        <a routerLink="/" fragment="location" (click)="closeMobileNav()">Showroom</a>
+        <a routerLink="/cart" (click)="closeMobileNav()">Cart ({{ cartCount() }})</a>
+      </div>
+    </nav>
+  }
+</header>
+
+<main id="store-main" class="store-main" tabindex="-1">
+  <router-outlet />
+</main>
+
+<footer class="store-footer">
+  <div class="store-container footer-bottom">
+    <span>&copy; {{ currentYear }} {{ appName }}. All rights reserved.</span>
+    <span>Dharmapuri, Tamil Nadu</span>
+  </div>
+</footer>

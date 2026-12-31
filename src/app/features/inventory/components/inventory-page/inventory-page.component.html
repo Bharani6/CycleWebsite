@@ -1,0 +1,115 @@
+<app-page-header
+  title="Cycle Inventory"
+  subtitle="Manage showroom models, selling prices, stock counts, and featured storefront picks."
+>
+  <button mat-stroked-button type="button" (click)="reload()" [disabled]="isLoading()">
+    <mat-icon>refresh</mat-icon>
+    <span>Refresh</span>
+  </button>
+  <button mat-flat-button color="primary" type="button" (click)="openCreateDialog()">
+    <mat-icon>add</mat-icon>
+    <span>Add Cycle</span>
+  </button>
+</app-page-header>
+
+<mat-card class="inventory-card" appearance="outlined">
+  <div class="filters" role="search" aria-label="Filter inventory">
+    <mat-form-field appearance="outline" class="filters__search">
+      <mat-label>Search by model or brand</mat-label>
+      <mat-icon matPrefix aria-hidden="true">search</mat-icon>
+      <input matInput [formControl]="searchControl" placeholder="e.g. Trek, Meraki" />
+    </mat-form-field>
+
+    <mat-form-field appearance="outline" class="filters__select">
+      <mat-label>Category</mat-label>
+      <mat-select [formControl]="categoryControl">
+        <mat-option value="All">All categories</mat-option>
+        @for (cat of categories; track cat) {
+          <mat-option [value]="cat">{{ cat }}</mat-option>
+        }
+      </mat-select>
+    </mat-form-field>
+
+    <button mat-button type="button" (click)="clearFilters()">Reset</button>
+  </div>
+
+  @if (isLoading()) {
+    <app-state-view mode="loading" message="Loading showroom inventory..." />
+  } @else if (errorMessage(); as err) {
+    <app-state-view
+      mode="error"
+      title="Inventory unavailable"
+      [message]="err"
+      actionLabel="Retry"
+      (actionClicked)="reload()"
+    />
+  } @else if (cycles().length === 0) {
+    <app-state-view
+      mode="empty"
+      title="No cycles match your filter"
+      message="Adjust the search query or add a new cycle model to the catalog."
+      icon="pedal_bike"
+      actionLabel="Reset filters"
+      (actionClicked)="clearFilters()"
+    />
+  } @else {
+    <div class="table-wrap">
+      <table mat-table [dataSource]="cycles()" class="inv-table" aria-label="Cycle inventory table">
+        <ng-container matColumnDef="cycle">
+          <th mat-header-cell *matHeaderCellDef>Model</th>
+          <td mat-cell *matCellDef="let cycle">
+            <div class="cycle-cell">
+              <img [src]="cycle.imageUrl" [alt]="cycle.name" />
+              <div>
+                <a class="cycle-cell__name" [routerLink]="['/cycles', cycle.slug]">{{ cycle.name }}</a>
+                <span class="cycle-cell__brand">{{ cycle.brand }}</span>
+              </div>
+            </div>
+          </td>
+        </ng-container>
+
+        <ng-container matColumnDef="category">
+          <th mat-header-cell *matHeaderCellDef>Category</th>
+          <td mat-cell *matCellDef="let cycle">{{ cycle.category }}</td>
+        </ng-container>
+
+        <ng-container matColumnDef="price">
+          <th mat-header-cell *matHeaderCellDef>Price</th>
+          <td mat-cell *matCellDef="let cycle" class="price-cell">
+            {{ cycle.priceInr | currency: 'INR' : 'symbol' : '1.0-0' }}
+          </td>
+        </ng-container>
+
+        <ng-container matColumnDef="stock">
+          <th mat-header-cell *matHeaderCellDef>Stock</th>
+          <td mat-cell *matCellDef="let cycle">
+            <span [class]="getStockClass(cycle.stock)">
+              <span class="status-dot" aria-hidden="true"></span>
+              {{ cycle.stock === 0 ? 'Out of stock' : cycle.stock + ' units' }}
+            </span>
+          </td>
+        </ng-container>
+
+        <ng-container matColumnDef="wheel">
+          <th mat-header-cell *matHeaderCellDef>Wheel</th>
+          <td mat-cell *matCellDef="let cycle">{{ cycle.specs.wheelSize }}</td>
+        </ng-container>
+
+        <ng-container matColumnDef="actions">
+          <th mat-header-cell *matHeaderCellDef class="actions-head">Actions</th>
+          <td mat-cell *matCellDef="let cycle" class="actions-cell">
+            <button mat-icon-button type="button" (click)="openEditDialog(cycle)" matTooltip="Edit cycle" [attr.aria-label]="'Edit ' + cycle.name">
+              <mat-icon>edit</mat-icon>
+            </button>
+            <button mat-icon-button type="button" class="del-btn" (click)="confirmDelete(cycle)" matTooltip="Remove cycle" [attr.aria-label]="'Delete ' + cycle.name">
+              <mat-icon>delete_outline</mat-icon>
+            </button>
+          </td>
+        </ng-container>
+
+        <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+        <tr mat-row *matRowDef="let row; columns: displayedColumns"></tr>
+      </table>
+    </div>
+  }
+</mat-card>

@@ -1,0 +1,86 @@
+<app-page-header
+  title="Showroom Dashboard"
+  subtitle="Overview of cycle stock, active order inquiries, and showroom activity."
+>
+  <button
+    mat-stroked-button
+    type="button"
+    (click)="refresh()"
+    [disabled]="isLoading()"
+    aria-label="Refresh dashboard metrics"
+  >
+    <mat-icon>refresh</mat-icon>
+    <span>Refresh</span>
+  </button>
+  <a mat-stroked-button routerLink="/admin/inventory">
+    <mat-icon>pedal_bike</mat-icon>
+    <span>Inventory</span>
+  </a>
+  <a mat-flat-button color="primary" routerLink="/">
+    <mat-icon>storefront</mat-icon>
+    <span>View Store</span>
+  </a>
+</app-page-header>
+
+@if (isLoading()) {
+  <section class="portal-card">
+    <app-state-view mode="loading" message="Loading workspace metrics..." />
+  </section>
+} @else if (errorMessage(); as err) {
+  <section class="portal-card">
+    <app-state-view
+      mode="error"
+      title="Dashboard unavailable"
+      [message]="err"
+      actionLabel="Retry"
+      (actionClicked)="refresh()"
+    />
+  </section>
+} @else if (overview(); as data) {
+  <section class="metrics-grid" aria-label="Key performance metrics">
+    @for (metric of data.metrics; track metric.id) {
+      <app-stat-card [metric]="metric" />
+    }
+  </section>
+
+  <section class="dashboard-columns">
+    <mat-card class="chart-card" appearance="outlined">
+      <mat-card-header class="chart-card__header">
+        <mat-card-title class="chart-card__title">Monthly Cycle Sales</mat-card-title>
+        <mat-card-subtitle class="chart-card__subtitle">
+          Completed showroom &amp; inquiry deliveries (past 6 months)
+        </mat-card-subtitle>
+      </mat-card-header>
+
+      <mat-card-content class="chart-card__content">
+        <div class="bar-chart" role="img" aria-label="Bar chart showing upward monthly active seats from July to December">
+          @for (point of data.monthlyActivity; track point.month) {
+            <div class="bar-chart__column">
+              <span class="bar-chart__value">{{ point.value }}</span>
+              <div class="bar-chart__track">
+                <div class="bar-chart__fill" [style.height.%]="point.percentage"></div>
+              </div>
+              <span class="bar-chart__label">{{ point.month }}</span>
+            </div>
+          }
+        </div>
+        <p class="chart-card__updated">
+          Last synced: {{ data.lastUpdated | date: 'medium' }}
+        </p>
+      </mat-card-content>
+    </mat-card>
+
+    <app-activity-feed [items]="data.recentActivity" />
+  </section>
+} @else {
+  <section class="portal-card">
+    <app-state-view
+      mode="empty"
+      title="No metrics available"
+      message="There is no dashboard data to display yet."
+      icon="insights"
+      actionLabel="Reload"
+      (actionClicked)="refresh()"
+    />
+  </section>
+}

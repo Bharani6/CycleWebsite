@@ -1,0 +1,198 @@
+<div class="store-container cart-page">
+  <div class="cart-header">
+    <div>
+      <span class="cart-header__kicker">Sathya Cycle Mart</span>
+      <h1>Shopping Cart &amp; Order Inquiry</h1>
+    </div>
+    <a mat-button routerLink="/cycles">
+      <mat-icon>arrow_back</mat-icon>
+      <span>Continue Shopping</span>
+    </a>
+  </div>
+
+  @if (confirmedOrder(); as order) {
+    <section class="portal-card confirm-card" role="status">
+      <div class="confirm-card__icon" aria-hidden="true">
+        <mat-icon>check_circle</mat-icon>
+      </div>
+      <h2>Inquiry Confirmed — {{ order.orderRef }}</h2>
+      <p>
+        Thank you, <strong>{{ order.customerName }}</strong>! Our showroom team has reserved your selection
+        and will contact you shortly on <strong>{{ order.phone }}</strong>.
+      </p>
+
+      <div class="confirm-card__summary">
+        <div><span>Mode</span><strong>{{ order.deliveryMode }}</strong></div>
+        <div><span>Payment</span><strong>{{ order.paymentPreference }}</strong></div>
+        <div><span>Total</span><strong>{{ order.totalInr | currency: 'INR' : 'symbol' : '1.0-0' }}</strong></div>
+      </div>
+
+      <div class="confirm-card__actions">
+        <a mat-flat-button color="primary" routerLink="/cycles">Browse More Cycles</a>
+        <a mat-stroked-button routerLink="/">Back to Home</a>
+      </div>
+    </section>
+  } @else if (isEmpty()) {
+    <section class="portal-card empty-card">
+      <mat-icon aria-hidden="true">shopping_bag</mat-icon>
+      <h2>Your cart is empty</h2>
+      <p>Explore our showroom catalog to add your favorite mountain, road, hybrid, or electric cycle.</p>
+      <a mat-flat-button color="primary" routerLink="/cycles">Shop All Cycles</a>
+    </section>
+  } @else {
+    <div class="cart-grid">
+      <section class="cart-items" aria-label="Cart items">
+        @for (item of items(); track item.key) {
+          <article class="portal-card item-card">
+            <a class="item-card__img" [routerLink]="['/cycles', item.slug]">
+              <img [src]="item.imageUrl" [alt]="item.name" />
+            </a>
+
+            <div class="item-card__info">
+              <span class="item-card__brand">{{ item.brand }} &middot; {{ item.category }}</span>
+              <a class="item-card__name" [routerLink]="['/cycles', item.slug]">{{ item.name }}</a>
+              <div class="item-card__meta">
+                <span>Frame: <strong>{{ item.frameSize }}</strong></span>
+                <span class="color-pill">
+                  <span class="color-pill__dot" [style.backgroundColor]="item.colorHex"></span>
+                  {{ item.colorName }}
+                </span>
+              </div>
+            </div>
+
+            <div class="item-card__controls">
+              <div class="qty-box">
+                <button mat-icon-button type="button" (click)="decrement(item.key, item.quantity)" aria-label="Decrease quantity">
+                  <mat-icon>remove</mat-icon>
+                </button>
+                <span>{{ item.quantity }}</span>
+                <button
+                  mat-icon-button
+                  type="button"
+                  (click)="increment(item.key, item.quantity)"
+                  [disabled]="item.quantity >= item.maxStock"
+                  aria-label="Increase quantity"
+                >
+                  <mat-icon>add</mat-icon>
+                </button>
+              </div>
+
+              <div class="item-card__price">
+                <strong>{{ item.unitPriceInr * item.quantity | currency: 'INR' : 'symbol' : '1.0-0' }}</strong>
+                <button mat-button color="warn" type="button" (click)="remove(item.key)">
+                  Remove
+                </button>
+              </div>
+            </div>
+          </article>
+        }
+      </section>
+
+      <aside class="checkout-col">
+        <div class="portal-card summary-card">
+          <h2>Order Summary</h2>
+          <div class="summary-row">
+            <span>Subtotal</span>
+            <span>{{ subtotalInr() | currency: 'INR' : 'symbol' : '1.0-0' }}</span>
+          </div>
+          @if (savingsInr() > 0) {
+            <div class="summary-row summary-row--save">
+              <span>MRP Savings</span>
+              <span>-{{ savingsInr() | currency: 'INR' : 'symbol' : '1.0-0' }}</span>
+            </div>
+          }
+          <div class="summary-row">
+            <span>Assembly &amp; Safety Check</span>
+            <span class="free-tag">FREE</span>
+          </div>
+          <div class="summary-row">
+            <span>{{ deliveryMode() }}</span>
+            <span>
+              @if (deliveryFeeInr() === 0) {
+                FREE
+              } @else {
+                {{ deliveryFeeInr() | currency: 'INR' : 'symbol' : '1.0-0' }}
+              }
+            </span>
+          </div>
+          <div class="summary-total">
+            <span>Estimated Total</span>
+            <strong>{{ grandTotalInr() | currency: 'INR' : 'symbol' : '1.0-0' }}</strong>
+          </div>
+        </div>
+
+        <form class="portal-card checkout-form" [formGroup]="checkoutForm" (ngSubmit)="submitOrder()">
+          <h2>Reserve / Order Details</h2>
+          <p class="checkout-form__hint">No online card required — confirm now and pay at pickup or delivery.</p>
+
+          <mat-form-field appearance="outline">
+            <mat-label>Full Name</mat-label>
+            <input matInput formControlName="customerName" placeholder="e.g. Karthik Sundar" />
+            @if (checkoutForm.controls.customerName.hasError('required')) {
+              <mat-error>Name is required</mat-error>
+            }
+          </mat-form-field>
+
+          <mat-form-field appearance="outline">
+            <mat-label>Phone Number</mat-label>
+            <input matInput formControlName="phone" placeholder="+91 94428 52729" />
+            @if (checkoutForm.controls.phone.invalid) {
+              <mat-error>Enter a valid phone number</mat-error>
+            }
+          </mat-form-field>
+
+          <mat-form-field appearance="outline">
+            <mat-label>Email Address</mat-label>
+            <input matInput type="email" formControlName="email" placeholder="you@example.com" />
+            @if (checkoutForm.controls.email.invalid) {
+              <mat-error>Enter a valid email address</mat-error>
+            }
+          </mat-form-field>
+
+          <div class="radio-block">
+            <span class="radio-block__label">Fulfillment Method</span>
+            <mat-radio-group formControlName="deliveryMode" class="radio-group">
+              <mat-radio-button value="Showroom Pickup">Showroom Pickup (Free)</mat-radio-button>
+              <mat-radio-button value="Home Delivery">Home Delivery (₹499)</mat-radio-button>
+            </mat-radio-group>
+          </div>
+
+          @if (deliveryMode() === 'Home Delivery') {
+            <mat-form-field appearance="outline">
+              <mat-label>Delivery Address</mat-label>
+              <textarea matInput rows="2" formControlName="address" placeholder="Street, area, landmark, pincode"></textarea>
+              @if (checkoutForm.controls.address.invalid) {
+                <mat-error>Please provide your delivery address</mat-error>
+              }
+            </mat-form-field>
+          }
+
+          <mat-form-field appearance="outline">
+            <mat-label>Payment Preference</mat-label>
+            <mat-select formControlName="paymentPreference">
+              <mat-option value="Pay at Showroom">Pay at Showroom</mat-option>
+              <mat-option value="UPI / Card on Delivery">UPI / Card on Delivery</mat-option>
+              <mat-option value="Easy EMI Inquiry">Easy EMI Inquiry</mat-option>
+            </mat-select>
+          </mat-form-field>
+
+          <mat-form-field appearance="outline">
+            <mat-label>Notes (optional)</mat-label>
+            <textarea matInput rows="2" formControlName="notes" placeholder="Preferred pickup time, helmet fitting, etc."></textarea>
+          </mat-form-field>
+
+          <button
+            mat-flat-button
+            color="primary"
+            type="submit"
+            class="submit-btn"
+            [disabled]="isSubmitting()"
+          >
+            <mat-icon>check</mat-icon>
+            <span>{{ isSubmitting() ? 'Submitting...' : 'Confirm Order Inquiry' }}</span>
+          </button>
+        </form>
+      </aside>
+    </div>
+  }
+</div>

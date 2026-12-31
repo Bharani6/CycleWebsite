@@ -1,0 +1,38 @@
+<mat-card class="stat-card" appearance="outlined">
+  <mat-card-content class="stat-card__content">
+    <div class="stat-card__top">
+      <span class="stat-card__label">{{ metric().label }}</span>
+      <span
+        class="stat-card__icon"
+        [class]="'stat-card__icon stat-card__icon--' + metric().tone"
+        aria-hidden="true"
+      >
+        <mat-icon>{{ metric().icon }}</mat-icon>
+      </span>
+    </div>
+
+    <div class="stat-card__value">{{ metric().value }}</div>
+
+    <div class="stat-card__footer">
+      <mat-icon
+        class="stat-card__trend-icon"
+        [class.stat-card__trend-icon--up]="metric().trend === 'up'"
+        [class.stat-card__trend-icon--down]="metric().trend === 'down'"
+        aria-hidden="true"
+      >
+        @switch (metric().trend) {
+          @case ('up') {
+            trending_up
+          }
+          @case ('down') {
+            trending_down
+          }
+          @default {
+            schedule
+          }
+        }
+      </mat-icon>
+      <span>{{ metric().changeLabel }}</span>
+    </div>
+  </mat-card-content>
+</mat-card>

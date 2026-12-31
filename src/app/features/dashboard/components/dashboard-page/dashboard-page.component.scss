@@ -1,0 +1,113 @@
+@use '../../../../../styles/tokens' as tokens;
+
+.metrics-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: tokens.$space-4;
+  margin-bottom: tokens.$space-6;
+
+  @media (max-width: 1199.98px) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  @media (max-width: 639.98px) {
+    grid-template-columns: 1fr;
+  }
+}
+
+.dashboard-columns {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+  gap: tokens.$space-5;
+
+  @media (max-width: 1023.98px) {
+    grid-template-columns: 1fr;
+  }
+}
+
+.chart-card {
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: tokens.$radius-lg;
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  flex-direction: column;
+}
+
+.chart-card__header {
+  padding: tokens.$space-5 tokens.$space-5 tokens.$space-2;
+}
+
+.chart-card__title {
+  font-size: 1.0625rem;
+  font-weight: 600;
+  color: var(--color-text);
+}
+
+.chart-card__subtitle {
+  font-size: 0.8125rem;
+  color: var(--color-text-muted);
+}
+
+.chart-card__content {
+  padding: tokens.$space-4 tokens.$space-5 tokens.$space-5;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: tokens.$space-4;
+}
+
+.bar-chart {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: tokens.$space-3;
+  align-items: end;
+  min-height: 220px;
+  padding-top: tokens.$space-4;
+}
+
+.bar-chart__column {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: tokens.$space-2;
+  height: 100%;
+}
+
+.bar-chart__value {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--color-text-secondary);
+}
+
+.bar-chart__track {
+  width: 100%;
+  max-width: 44px;
+  height: 170px;
+  border-radius: tokens.$radius-sm;
+  background-color: var(--color-surface-muted);
+  display: flex;
+  align-items: flex-end;
+  overflow: hidden;
+}
+
+.bar-chart__fill {
+  width: 100%;
+  border-radius: tokens.$radius-sm tokens.$radius-sm 0 0;
+  background: linear-gradient(180deg, var(--color-primary), var(--color-accent));
+  transition: height 320ms cubic-bezier(0.2, 0, 0, 1);
+}
+
+.bar-chart__label {
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: var(--color-text-muted);
+}
+
+.chart-card__updated {
+  font-size: 0.75rem;
+  color: var(--color-text-muted);
+  border-top: 1px solid var(--color-border);
+  padding-top: tokens.$space-3;
+}

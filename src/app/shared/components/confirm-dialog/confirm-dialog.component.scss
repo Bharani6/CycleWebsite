@@ -1,0 +1,33 @@
+@use '../../../../styles/tokens' as tokens;
+
+.confirm-title {
+  display: flex;
+  align-items: center;
+  gap: tokens.$space-2;
+  font-size: 1.125rem;
+  font-weight: 600;
+}
+
+.confirm-title__icon {
+  color: var(--color-primary);
+
+  &--danger {
+    color: var(--color-danger);
+  }
+}
+
+.confirm-content p {
+  font-size: 0.9375rem;
+  color: var(--color-text-secondary);
+  line-height: 1.55;
+}
+
+.confirm-actions {
+  gap: tokens.$space-2;
+  padding-top: tokens.$space-4;
+}
+
+.btn-destructive {
+  background-color: var(--color-danger) !important;
+  color: #ffffff !important;
+}

@@ -1,0 +1,24 @@
+<div
+  class="state-view"
+  [class.state-view--error]="mode() === 'error'"
+  [attr.role]="mode() === 'error' ? 'alert' : 'status'"
+  aria-live="polite"
+>
+  @if (mode() === 'loading') {
+    <mat-progress-spinner mode="indeterminate" diameter="40" aria-label="Loading content" />
+    <p class="state-view__message">{{ message() || 'Loading data...' }}</p>
+  } @else {
+    <div class="state-view__icon-wrap" aria-hidden="true">
+      <mat-icon>{{ mode() === 'error' ? 'error_outline' : icon() }}</mat-icon>
+    </div>
+    <h2 class="state-view__title">{{ title() }}</h2>
+    @if (message()) {
+      <p class="state-view__message">{{ message() }}</p>
+    }
+    @if (actionLabel()) {
+      <button mat-flat-button color="primary" type="button" (click)="onAction()">
+        {{ actionLabel() }}
+      </button>
+    }
+  }
+</div>

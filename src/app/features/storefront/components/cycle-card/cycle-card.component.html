@@ -1,0 +1,56 @@
+<article class="card">
+  <a class="card__media" [routerLink]="['/cycles', cycle().slug]">
+    <img [src]="cycle().imageUrl" [alt]="cycle().brand + ' ' + cycle().name" loading="lazy" />
+    @if (cycle().badge) {
+      <span class="card__badge" [class]="badgeClass()">{{ cycle().badge }}</span>
+    }
+    @if (discountPercent() > 0) {
+      <span class="card__discount">-{{ discountPercent() }}%</span>
+    }
+  </a>
+
+  <div class="card__body">
+    <div class="card__meta">
+      <span class="card__category">{{ cycle().brand }} &middot; {{ cycle().category }}</span>
+      <span class="card__rating" [attr.aria-label]="'Rated ' + cycle().rating + ' out of 5'">
+        <mat-icon aria-hidden="true">star</mat-icon>
+        {{ cycle().rating }}
+      </span>
+    </div>
+
+    <a class="card__title" [routerLink]="['/cycles', cycle().slug]">
+      {{ cycle().name }}
+    </a>
+
+    <p class="card__desc">{{ cycle().shortDescription }}</p>
+
+    <div class="card__specs">
+      <span>{{ cycle().specs.wheelSize }}</span>
+      <span>{{ cycle().specs.weightKg }} kg</span>
+      <span [class.out-of-stock]="cycle().stock === 0">
+        {{ cycle().stock > 0 ? 'In Stock' : 'Notify Me' }}
+      </span>
+    </div>
+
+    <div class="card__footer">
+      <div class="card__price-group">
+        <span class="card__price">{{ cycle().priceInr | currency: 'INR' : 'symbol' : '1.0-0' }}</span>
+        @if (cycle().mrpInr > cycle().priceInr) {
+          <span class="card__mrp">{{ cycle().mrpInr | currency: 'INR' : 'symbol' : '1.0-0' }}</span>
+        }
+      </div>
+
+      <button
+        mat-flat-button
+        color="primary"
+        type="button"
+        [disabled]="cycle().stock === 0"
+        (click)="onQuickAdd($event)"
+        [attr.aria-label]="'Add ' + cycle().name + ' to cart'"
+      >
+        <mat-icon>add_shopping_cart</mat-icon>
+        <span>Add</span>
+      </button>
+    </div>
+  </div>
+</article>

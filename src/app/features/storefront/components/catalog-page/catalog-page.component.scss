@@ -1,0 +1,116 @@
+@use '../../../../../styles/tokens' as tokens;
+
+.catalog-hero {
+  background: linear-gradient(115deg, #111318 0%, #241610 70%, #431407 100%);
+  color: #fff;
+  padding-block: tokens.$space-10;
+
+  &__kicker {
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #fdba74;
+  }
+
+  h1 {
+    margin-top: tokens.$space-1;
+    font-size: clamp(1.9rem, 3.8vw, 2.75rem);
+    letter-spacing: -0.025em;
+  }
+
+  p {
+    margin-top: tokens.$space-2;
+    color: #cbd5e1;
+    max-width: 56ch;
+  }
+}
+
+.catalog-layout {
+  padding-block: tokens.$space-6;
+  display: flex;
+  flex-direction: column;
+  gap: tokens.$space-5;
+}
+
+.category-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: tokens.$space-2;
+}
+
+.chip-btn {
+  border: 1px solid var(--color-border-strong);
+  background-color: var(--color-surface);
+  color: var(--color-text-secondary);
+  border-radius: tokens.$radius-pill;
+  padding: 0.45rem 1rem;
+  font-family: inherit;
+  font-size: 0.88rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all tokens.$transition-fast;
+
+  &:hover {
+    border-color: var(--color-primary);
+    color: var(--color-primary);
+  }
+
+  &--active {
+    background-color: var(--color-primary);
+    border-color: var(--color-primary);
+    color: #fff;
+
+    &:hover {
+      color: #fff;
+    }
+  }
+}
+
+.filters-bar {
+  padding: tokens.$space-4;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: tokens.$space-3;
+
+  @media (min-width: tokens.$breakpoint-sm) {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  @media (min-width: tokens.$breakpoint-lg) {
+    grid-template-columns: 1.5fr repeat(5, 1fr);
+  }
+
+  &__bottom {
+    grid-column: 1 / -1;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: tokens.$space-3;
+    padding-top: tokens.$space-2;
+    border-top: 1px solid var(--color-border);
+  }
+
+  &__summary {
+    display: flex;
+    align-items: center;
+    gap: tokens.$space-3;
+    font-size: 0.88rem;
+    color: var(--color-text-secondary);
+  }
+}
+
+.catalog-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: tokens.$space-5;
+
+  @media (min-width: tokens.$breakpoint-sm) {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  @media (min-width: tokens.$breakpoint-lg) {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
