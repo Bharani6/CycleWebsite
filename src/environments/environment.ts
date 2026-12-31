@@ -4,6 +4,6 @@ export const environment: EnvironmentConfig = {
   production: true,
   apiUrl: '/api',
   appName: 'Sathya Cycle Mart',
-  useMockApi: false,
+  useMockApi: true,
   requestTimeoutMs: 15000,
 };
