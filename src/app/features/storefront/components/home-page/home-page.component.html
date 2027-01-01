@@ -42,7 +42,15 @@
           routerLink="/cycles"
           [queryParams]="{ brand: brand.query }"
         >
-          {{ brand.label }}
+          <img
+            class="brand-wordmark__logo"
+            [src]="isDark() && brand.darkLogoUrl ? brand.darkLogoUrl : brand.logoUrl"
+            [alt]="brand.label + ' logo'"
+            width="30"
+            height="30"
+            loading="lazy"
+          />
+          <span>{{ brand.label }}</span>
         </a>
       }
     </div>

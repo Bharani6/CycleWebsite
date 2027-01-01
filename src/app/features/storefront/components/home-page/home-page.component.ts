@@ -7,6 +7,7 @@ import { RouterLink } from '@angular/router';
 import { finalize } from 'rxjs';
 import { STORE_INFO } from '../../../../core/config/store-info.config';
 import { NotificationService } from '../../../../core/services/notification.service';
+import { ThemeService } from '../../../../core/services/theme.service';
 import { StateViewComponent } from '../../../../shared/components/state-view/state-view.component';
 import { CATEGORY_IMAGE_MAP, Cycle, CycleCategory } from '../../models/cycle.model';
 import { CartService } from '../../services/cart.service';
@@ -28,6 +29,8 @@ interface TrustItem {
 interface BrandChip {
   readonly label: string;
   readonly query: string;
+  readonly logoUrl: string;
+  readonly darkLogoUrl?: string;
 }
 
 const CATEGORY_TILES: readonly CategoryTile[] = [
@@ -39,13 +42,48 @@ const CATEGORY_TILES: readonly CategoryTile[] = [
 ];
 
 const BRAND_CHIPS: readonly BrandChip[] = [
-  { label: 'HERCULES', query: 'Hercules' },
-  { label: 'HERO CYCLES', query: 'Hero' },
-  { label: 'BSA', query: 'BSA' },
-  { label: 'MONTRA', query: 'Montra' },
-  { label: 'FIREFOX', query: 'Firefox' },
-  { label: 'LEADER', query: 'Leader' },
-  { label: 'AVON', query: 'Avon' },
+  {
+    label: 'HERCULES',
+    query: 'Hercules',
+    logoUrl: '/images/brands/hercules.svg',
+    darkLogoUrl: '/images/brands/hercules-dark.svg',
+  },
+  {
+    label: 'HERO CYCLES',
+    query: 'Hero',
+    logoUrl: '/images/brands/hero.svg',
+    darkLogoUrl: '/images/brands/hero-dark.svg',
+  },
+  {
+    label: 'BSA',
+    query: 'BSA',
+    logoUrl: '/images/brands/bsa.svg',
+    darkLogoUrl: '/images/brands/bsa-dark.svg',
+  },
+  {
+    label: 'MONTRA',
+    query: 'Montra',
+    logoUrl: '/images/brands/montra.svg',
+    darkLogoUrl: '/images/brands/montra-dark.svg',
+  },
+  {
+    label: 'FIREFOX',
+    query: 'Firefox',
+    logoUrl: '/images/brands/firefox.svg',
+    darkLogoUrl: '/images/brands/firefox-dark.svg',
+  },
+  {
+    label: 'LEADER',
+    query: 'Leader',
+    logoUrl: '/images/brands/leader.svg',
+    darkLogoUrl: '/images/brands/leader-dark.svg',
+  },
+  {
+    label: 'AVON',
+    query: 'Avon',
+    logoUrl: '/images/brands/avon.svg',
+    darkLogoUrl: '/images/brands/avon-dark.svg',
+  },
 ];
 
 const TRUST_ITEMS: readonly TrustItem[] = [
@@ -87,9 +125,11 @@ export class HomePageComponent implements OnInit {
   private readonly cycleService = inject(CycleService);
   private readonly cartService = inject(CartService);
   private readonly notification = inject(NotificationService);
+  private readonly themeService = inject(ThemeService);
   private readonly destroyRef = inject(DestroyRef);
   private readonly sanitizer = inject(DomSanitizer);
 
+  readonly isDark = this.themeService.isDark;
   readonly categories = CATEGORY_TILES;
   readonly brandChips = BRAND_CHIPS;
   readonly trustItems = TRUST_ITEMS;

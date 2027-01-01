@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40" fill="none">
+  <!-- BSA vertical double-bordered crest with iconic piled arms -->
+  <path d="M20 3.5L29.5 11.5v17L20 36.5 10.5 28.5v-17L20 3.5Z" stroke="#111318" stroke-width="2.1" stroke-linejoin="round"/>
+  <path d="M20 6.5l7 6v15l-7 6-7-6v-15l7-6Z" stroke="#111318" stroke-width="1.2" stroke-linejoin="round"/>
+  <!-- Three piled rifles fanning downward -->
+  <path d="M20 9.5v20.5" stroke="#111318" stroke-width="2.1" stroke-linecap="round"/>
+  <path d="M20 11.5l-5 18.2" stroke="#111318" stroke-width="2.1" stroke-linecap="round"/>
+  <path d="M20 11.5l5 18.2" stroke="#111318" stroke-width="2.1" stroke-linecap="round"/>
+  <!-- Rifle stocks bar -->
+  <path d="M13.6 29.8h12.8" stroke="#D97706" stroke-width="2.1" stroke-linecap="round"/>
+  <!-- Top pivot tie -->
+  <circle cx="20" cy="11.8" r="1.8" fill="#111318"/>
+</svg>
