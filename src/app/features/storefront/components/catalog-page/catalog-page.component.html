@@ -34,7 +34,7 @@
     <mat-form-field appearance="outline" class="filters-bar__search">
       <mat-label>Search brand or model</mat-label>
       <mat-icon matPrefix aria-hidden="true">search</mat-icon>
-      <input matInput [formControl]="searchControl" placeholder="e.g. Trek, Marlin, Electric" />
+      <input matInput [formControl]="searchControl" placeholder="e.g. Hercules, Hero, Jeep, Road" />
       @if (searchControl.value) {
         <button
           mat-icon-button
@@ -54,26 +54,6 @@
         <mat-option value="All">All brands</mat-option>
         @for (brand of brands; track brand) {
           <mat-option [value]="brand">{{ brand }}</mat-option>
-        }
-      </mat-select>
-    </mat-form-field>
-
-    <mat-form-field appearance="outline" class="filters-bar__select">
-      <mat-label>Wheel Size</mat-label>
-      <mat-select [formControl]="wheelControl">
-        <mat-option value="All">Any wheel</mat-option>
-        @for (size of wheelSizes; track size) {
-          <mat-option [value]="size">{{ size }}</mat-option>
-        }
-      </mat-select>
-    </mat-form-field>
-
-    <mat-form-field appearance="outline" class="filters-bar__select">
-      <mat-label>Frame Size</mat-label>
-      <mat-select [formControl]="frameControl">
-        <mat-option value="All">Any frame</mat-option>
-        @for (size of frameSizes; track size) {
-          <mat-option [value]="size">{{ size }}</mat-option>
         }
       </mat-select>
     </mat-form-field>

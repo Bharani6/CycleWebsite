@@ -26,8 +26,6 @@ import {
   Cycle,
   CycleCategory,
   CycleSortOption,
-  FRAME_SIZES,
-  WHEEL_SIZES,
 } from '../../models/cycle.model';
 import { CartService } from '../../services/cart.service';
 import { CycleService } from '../../services/cycle.service';
@@ -72,15 +70,11 @@ export class CatalogPageComponent implements OnInit {
 
   readonly categories: readonly CycleCategory[] = CYCLE_CATEGORIES;
   readonly brands: readonly string[] = CYCLE_BRANDS;
-  readonly wheelSizes: readonly string[] = WHEEL_SIZES;
-  readonly frameSizes: readonly string[] = FRAME_SIZES;
   readonly pricePresets: readonly PricePreset[] = PRICE_PRESETS;
 
   readonly searchControl = new FormControl<string>('', { nonNullable: true });
   readonly categoryControl = new FormControl<CycleCategory | 'All'>('All', { nonNullable: true });
   readonly brandControl = new FormControl<string>('All', { nonNullable: true });
-  readonly wheelControl = new FormControl<string>('All', { nonNullable: true });
-  readonly frameControl = new FormControl<string>('All', { nonNullable: true });
   readonly maxPriceControl = new FormControl<number>(0, { nonNullable: true });
   readonly inStockControl = new FormControl<boolean>(false, { nonNullable: true });
   readonly sortControl = new FormControl<CycleSortOption>('featured', { nonNullable: true });
@@ -121,8 +115,6 @@ export class CatalogPageComponent implements OnInit {
       ),
       this.categoryControl.valueChanges.pipe(startWith(this.categoryControl.value), distinctUntilChanged()),
       this.brandControl.valueChanges.pipe(startWith(this.brandControl.value), distinctUntilChanged()),
-      this.wheelControl.valueChanges.pipe(startWith(this.wheelControl.value), distinctUntilChanged()),
-      this.frameControl.valueChanges.pipe(startWith(this.frameControl.value), distinctUntilChanged()),
       this.maxPriceControl.valueChanges.pipe(startWith(this.maxPriceControl.value), distinctUntilChanged()),
       this.inStockControl.valueChanges.pipe(startWith(this.inStockControl.value), distinctUntilChanged()),
       this.sortControl.valueChanges.pipe(startWith(this.sortControl.value), distinctUntilChanged()),
@@ -132,14 +124,12 @@ export class CatalogPageComponent implements OnInit {
           this.isLoading.set(true);
           this.errorMessage.set(null);
         }),
-        switchMap(([search, category, brand, wheelSize, frameSize, maxPrice, inStockOnly, sort]) =>
+        switchMap(([search, category, brand, maxPrice, inStockOnly, sort]) =>
           this.cycleService
             .getCycles({
               search,
               category,
               brand,
-              wheelSize,
-              frameSize,
               maxPrice: maxPrice > 0 ? maxPrice : null,
               inStockOnly,
               sort,
@@ -173,8 +163,6 @@ export class CatalogPageComponent implements OnInit {
   clearFilters(): void {
     this.searchControl.setValue('');
     this.brandControl.setValue('All');
-    this.wheelControl.setValue('All');
-    this.frameControl.setValue('All');
     this.maxPriceControl.setValue(0);
     this.inStockControl.setValue(false);
     this.sortControl.setValue('featured');

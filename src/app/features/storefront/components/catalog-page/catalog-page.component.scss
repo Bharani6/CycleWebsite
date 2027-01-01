@@ -97,7 +97,7 @@
   }
 
   @media (min-width: tokens.$breakpoint-lg) {
-    grid-template-columns: 1.5fr repeat(5, 1fr);
+    grid-template-columns: 1.5fr repeat(3, 1fr);
   }
 
   &__bottom {

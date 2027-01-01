@@ -34,11 +34,11 @@ interface BrandChip {
 }
 
 const CATEGORY_TILES: readonly CategoryTile[] = [
-  { category: 'Mountain', tagline: 'Trail hardtails & hill control', imageUrl: CATEGORY_IMAGE_MAP.Mountain },
+  { category: 'Kids', tagline: 'Basket bikes, push tri-cycles & junior rides', imageUrl: CATEGORY_IMAGE_MAP.Kids },
+  { category: 'Adult', tagline: 'Ladybird & everyday city commuters', imageUrl: CATEGORY_IMAGE_MAP.Adult },
+  { category: 'Mountain', tagline: 'Trail hardtails, disc & fat-tyre MTBs', imageUrl: CATEGORY_IMAGE_MAP.Mountain },
   { category: 'Road', tagline: 'Fast aero endurance rides', imageUrl: CATEGORY_IMAGE_MAP.Road },
-  { category: 'Electric', tagline: 'Effortless daily pedal-assist', imageUrl: CATEGORY_IMAGE_MAP.Electric },
-  { category: 'Gravel', tagline: 'Pavement to backroad freedom', imageUrl: CATEGORY_IMAGE_MAP.Gravel },
-  { category: 'Kids', tagline: 'Safe, sturdy youth bikes', imageUrl: CATEGORY_IMAGE_MAP.Kids },
+  { category: 'Remote Control', tagline: 'RC bikes & battery ride-on jeeps', imageUrl: CATEGORY_IMAGE_MAP['Remote Control'] },
 ];
 
 const BRAND_CHIPS: readonly BrandChip[] = [

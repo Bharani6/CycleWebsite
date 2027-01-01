@@ -1,9 +1,9 @@
 export type CycleCategory =
+  | 'Kids'
+  | 'Adult'
   | 'Mountain'
   | 'Road'
-  | 'Hybrid'
-  | 'Electric'
-  | 'Kids'
+  | 'Remote Control'
   | 'Gravel';
 
 export type CycleBadge = 'Bestseller' | 'New Arrival' | 'Top Rated' | 'Sale';
@@ -134,11 +134,11 @@ export interface OrderRecord extends CreateOrderPayload {
 }
 
 export const CYCLE_CATEGORIES: readonly CycleCategory[] = [
+  'Kids',
+  'Adult',
   'Mountain',
   'Road',
-  'Hybrid',
-  'Electric',
-  'Kids',
+  'Remote Control',
   'Gravel',
 ];
 
@@ -150,6 +150,11 @@ export const CYCLE_BRANDS: readonly string[] = [
   'Firefox',
   'Leader',
   'Avon',
+  'Hi-Fast',
+  'Vesco',
+  'Lifelong',
+  'Coolki',
+  'OMO',
   'Trek',
   'Giant',
   'Scott',
@@ -158,6 +163,8 @@ export const CYCLE_BRANDS: readonly string[] = [
 ];
 
 export const WHEEL_SIZES: readonly string[] = [
+  '12"',
+  '14"',
   '16"',
   '20"',
   '24"',
@@ -170,10 +177,10 @@ export const WHEEL_SIZES: readonly string[] = [
 export const FRAME_SIZES: readonly string[] = ['Kids S', 'Kids M', 'S', 'M', 'L', 'XL'];
 
 export const CATEGORY_IMAGE_MAP: Record<CycleCategory, string> = {
+  Kids: '/images/bike-kids.jpg',
+  Adult: '/images/kids-ladybird-diva.jpg',
   Mountain: '/images/bike-mtb.jpg',
   Road: '/images/bike-road.jpg',
-  Hybrid: '/images/bike-hybrid.jpg',
-  Electric: '/images/bike-electric.jpg',
-  Kids: '/images/bike-kids.jpg',
+  'Remote Control': '/images/rc-jeep-red-gclass.jpg',
   Gravel: '/images/bike-gravel.jpg',
 };

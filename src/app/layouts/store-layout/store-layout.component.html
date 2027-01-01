@@ -27,14 +27,20 @@
       >
         Catalog
       </a>
+      <a routerLink="/cycles" [queryParams]="{ category: 'Kids' }" class="nav-links__item">
+        Kids
+      </a>
+      <a routerLink="/cycles" [queryParams]="{ category: 'Adult' }" class="nav-links__item">
+        Adult
+      </a>
       <a routerLink="/cycles" [queryParams]="{ category: 'Mountain' }" class="nav-links__item">
         Mountain
       </a>
       <a routerLink="/cycles" [queryParams]="{ category: 'Road' }" class="nav-links__item">
         Road
       </a>
-      <a routerLink="/cycles" [queryParams]="{ category: 'Electric' }" class="nav-links__item">
-        E-Bikes
+      <a routerLink="/cycles" [queryParams]="{ category: 'Remote Control' }" class="nav-links__item">
+        RC Ride-Ons
       </a>
       <a routerLink="/" fragment="location" class="nav-links__item">
         Showroom
@@ -96,9 +102,11 @@
       <div class="store-container mobile-nav__list">
         <a routerLink="/" (click)="closeMobileNav()">Home</a>
         <a routerLink="/cycles" (click)="closeMobileNav()">Catalog</a>
+        <a routerLink="/cycles" [queryParams]="{ category: 'Kids' }" (click)="closeMobileNav()">Kids</a>
+        <a routerLink="/cycles" [queryParams]="{ category: 'Adult' }" (click)="closeMobileNav()">Adult</a>
         <a routerLink="/cycles" [queryParams]="{ category: 'Mountain' }" (click)="closeMobileNav()">Mountain</a>
         <a routerLink="/cycles" [queryParams]="{ category: 'Road' }" (click)="closeMobileNav()">Road</a>
-        <a routerLink="/cycles" [queryParams]="{ category: 'Electric' }" (click)="closeMobileNav()">E-Bikes</a>
+        <a routerLink="/cycles" [queryParams]="{ category: 'Remote Control' }" (click)="closeMobileNav()">RC Ride-Ons</a>
         <a routerLink="/" fragment="location" (click)="closeMobileNav()">Showroom</a>
         <a routerLink="/cart" (click)="closeMobileNav()">Cart ({{ cartCount() }})</a>
       </div>
